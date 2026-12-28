@@ -1,9 +1,9 @@
 /* منصة عُلا: شاشة الدخول. الدخول بحساب إسناد نفسه.
    المنصة مشفّرة في app.bin، ولا يصل مفتاحها إلا لحساب له صفة في عُلا. والمفتاح أدناه عام بطبيعته. */
 (function(){
-const VER="bccceafa51e3",ENV='',C={url:'https://yxuszlqtmutdlhclqpcs.supabase.co',key:'sb_publishable_PSAj3mFHxQ5Q0YSk4G1ryQ_P0E0EVbH',ver:VER,env:ENV};
+const VER="8e940f4112c4",ENV='',C={url:'https://yxuszlqtmutdlhclqpcs.supabase.co',key:'sb_publishable_PSAj3mFHxQ5Q0YSk4G1ryQ_P0E0EVbH',ver:VER,env:ENV};
 const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true}}),b=document.getElementById('b'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function login(m){b.innerHTML=`<form><p>ادخل بحسابك في إسناد.</p><label>اسم المستخدم أو البريد<input id="u" dir="ltr" autocomplete="username" autocapitalize="off" spellcheck="false" required></label><label>كلمة المرور<input id="p" type="password" autocomplete="current-password" required></label>${m?`<p class="e" role="alert">${esc(m)}</p>`:''}<button>دخول</button></form>`;
+function login(m){b.innerHTML=`<form><p>${/^#v=/.test(location.hash)?'للتحقق من الوثيقة ادخل بحسابك في إسناد.':'ادخل بحسابك في إسناد.'}</p><label>اسم المستخدم أو البريد<input id="u" dir="ltr" autocomplete="username" autocapitalize="off" spellcheck="false" required></label><label>كلمة المرور<input id="p" type="password" autocomplete="current-password" required></label>${m?`<p class="e" role="alert">${esc(m)}</p>`:''}<button>دخول</button></form>`;
  b.querySelector('form').onsubmit=async e=>{e.preventDefault();const t=b.querySelector('button');t.disabled=true;t.textContent='جارٍ الدخول…';let u=document.getElementById('u').value.trim().toLowerCase();if(!u.includes('@'))u+='@iau.edu.sa';const{error}=await sb.auth.signInWithPassword({email:u,password:document.getElementById('p').value});if(error)login(/fetch|network/i.test(error.message||'')?'تعذّر الاتصال. تأكد من الإنترنت.':'اسم المستخدم أو كلمة المرور غير صحيحة.');else open()}}
 function msg(m,t,f){b.innerHTML=`<p class="e" role="alert">${esc(m)}</p><button>${t}</button>`;b.querySelector('button').onclick=f}
 async function open(){b.innerHTML='<p>جارٍ التحميل…</p>';const{data:s}=await sb.auth.getSession();if(!s.session)return login();
